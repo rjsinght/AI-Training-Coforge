@@ -60,8 +60,8 @@ def create_customer(
     request: CustomerCreate,
     db: Session = Depends(get_db)
 ):
-    
-    return customer_service.create_customer(db, request)
+
+    return customer_services.create_customer(db, request)
 
 
 # 2. GET ALL CUSTOMERS
@@ -73,7 +73,7 @@ def create_customer(
 def get_all_customers(
     db: Session = Depends(get_db)
 ):
-    return customer_service.get_all_customers(db)
+    return customer_services.get_all_customers(db)
 
 
 # 3. GET CUSTOMER BY ID
@@ -86,7 +86,7 @@ def get_customer_by_id(
     customer_id: int,
     db: Session = Depends(get_db)
 ):
-    return customer_service.get_customer_by_id(
+    return customer_services.get_customer_by_id(
         db,
         customer_id
     )
@@ -103,7 +103,7 @@ def update_customer(
     request: CustomerUpdate,
     db: Session = Depends(get_db)
 ):
-    return customer_service.update_customer(
+    return customer_services.update_customer(
         db,
         customer_id,
         request
@@ -119,7 +119,7 @@ def delete_customer(
     customer_id: int,
     db: Session = Depends(get_db)
 ):
-    return customer_service.delete_customer(
+    return customer_services.delete_customer(
         db,
         customer_id
     )
@@ -141,7 +141,7 @@ def create_order(
     request: OrderCreate,
     db: Session = Depends(get_db)
 ):
-    return order_service.create_order(db, request)
+    return order_services.create_order(db, request)
 
 
 # 7. GET ALL ORDERS
@@ -153,7 +153,7 @@ def create_order(
 def get_all_orders(
     db: Session = Depends(get_db)
 ):
-    return order_service.get_all_orders(db)
+    return order_services.get_all_orders(db)
 
 
 # 8. GET ORDER BY ID
@@ -166,7 +166,7 @@ def get_order_by_id(
     order_id: int,
     db: Session = Depends(get_db)
 ):
-    return order_service.get_order_by_id(
+    return order_services.get_order_by_id(
         db,
         order_id
     )
@@ -183,7 +183,7 @@ def update_order(
     request: OrderUpdate,
     db: Session = Depends(get_db)
 ):
-    return order_service.update_order(
+    return order_services.update_order(
         db,
         order_id,
         request
@@ -199,7 +199,7 @@ def delete_order(
     order_id: int,
     db: Session = Depends(get_db)
 ):
-    return order_service.delete_order(
+    return order_services.delete_order(
         db,
         order_id
     )
