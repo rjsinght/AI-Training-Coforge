@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Form
 from sqlalchemy.exc import SQLAlchemyError
  
 # DATABASE IMPORTS
@@ -47,6 +47,30 @@ def home():
 def health_check():
     return {
         "status": "Application is running"
+    }
+
+
+@app.get("/employees/{employee_id}")
+def get_employee(employee_id: int):
+    return {
+        "employee_id": employee_id
+    }
+
+
+@app.post("/employee/form")
+def create_employee(
+    name: str = Form(...),
+    age: int = Form(...),
+    email: str = Form(...),
+    salary: float = Form(...)
+):
+    
+
+    return {
+        "name": name,
+        "age": age,
+        "email": email,
+        "salary": salary
     }
  
  
